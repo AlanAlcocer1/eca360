@@ -1,22 +1,99 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<title>ECA360</title>
+		<style>
+			/* Estilos del preloader */
+			#preloader {
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100vw;
+				height: 100vh;
+				background: #fff; /* Color de fondo */
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				z-index: 9999;
+				opacity: 1;
+				transition: opacity 0.5s ease-out;
+			}
+
+			#preloader img {
+				width: 100px; /* Tamaño del logo */
+				height: auto;
+				animation: spin 2s linear infinite;
+			}
+
+			.spinner {
+				border: 4px solid #f3f3f3;
+				border-top: 4px solid #00d2ff;
+				border-radius: 50%;
+				width: 50px;
+				height: 50px;
+				animation: spin 1.5s linear infinite;
+			}
+
+			@keyframes spin {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+
+			/* Para ocultar el preloader cuando la página haya terminado de cargar */
+			.hidden {
+				opacity: 0;
+				visibility: hidden;
+			}
+
+			/* Estilos generales de la página */
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				width: 100%;
+				height: 100%;
+			}
+
+			body {
+				font-family: Arial, sans-serif;
+				background-color: #f0f0f0;
+			}
+
+			main {
+				padding: 20px;
+			}
+		</style>
 	</head>
+
 	<body>
-		<slot />
+		<!-- Preloader -->
+		<div id="preloader">
+			<img src="/img/logo.jpg" alt="Logo" />
+			<div class="spinner"></div>
+		</div>
+
+		<!-- Contenido de la página -->
+		<main>
+			<slot />
+		</main>
+
+		<script>
+			window.addEventListener("load", () => {
+				const preloader = document.getElementById("preloader");
+				if (preloader) {
+					setTimeout(() => {
+						preloader.classList.add("hidden"); // Oculta el preloader después de 5 segundos
+					}, 5000);
+				}
+			});
+		</script>
 	</body>
 </html>
-
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
